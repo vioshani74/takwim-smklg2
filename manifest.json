@@ -1,0 +1,26 @@
+{
+  "name": "Takwim Minggu Ini SMKLG2",
+  "short_name": "Takwim SMKLG2",
+  "description": "Takwim mingguan SMK Long Ghafar 2 (DEA 1154) bagi sesi 2027",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f7fc",
+  "theme_color": "#123d78",
+  "lang": "ms",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
