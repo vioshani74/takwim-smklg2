@@ -697,7 +697,7 @@ footer p { margin: 4px 0; }
 
   <footer>
     <p>Takwim Perancangan Aktiviti Sesi 2027 &bull; SMK Long Ghafar 2 (DEA 1154)</p>
-    <p>Dikemas kini pada <time datetime="2026-12-09">9 Disember 2026</time></p>
+    <p>Dikemas kini pada <time datetime="2026-12-10">10 Disember 2026</time></p>
     <p class="developer-credit">Dibangunkan oleh Norhanita Mohd Kamel</p>
   </footer>
 
@@ -1110,8 +1110,11 @@ footer p { margin: 4px 0; }
     const [y, m] = e.target.value.split("-").map(Number);
     state.searchQuery = "";
     els.searchInput.value = "";
-    // Lompat ke minggu pertama bulan dipilih
-    state.weekStart = startOfWeekSunday(new Date(y, m - 1, 1));
+    // Jika 1hb jatuh pada Khamis/Jumaat/Sabtu, lompat ke hari Ahad pertama dalam bulan tersebut
+    // supaya minggu aktif & paparan bulan sentiasa sepadan dengan bulan yang dipilih
+    const firstDay = new Date(y, m - 1, 1);
+    const dow = firstDay.getDay();
+    state.weekStart = dow >= 4 ? addDays(firstDay, 7 - dow) : startOfWeekSunday(firstDay);
     render();
   });
 
